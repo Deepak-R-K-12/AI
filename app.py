@@ -1,6 +1,13 @@
 
 import os
 import json
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DATASET_PATH = os.path.join(
+    BASE_DIR,
+    "data",
+    "dataset.json"
+)
 import streamlit as st
 import pandas as pd
 from groq import Groq
@@ -67,27 +74,25 @@ use_sample = st.sidebar.checkbox(
     value=uploaded_file is None
 )
 
+
 df = None
 
 try:
     if uploaded_file is not None:
-
         data = json.load(uploaded_file)
 
     elif use_sample:
+        if not os.path.exists(DATASET_PATH):
+            st.error(f"Dataset file not found: {DATASET_PATH}")
+            st.stop()
 
-        with open(
-            "data/dataset.json",
-            "r",
-            encoding="utf-8"
-        ) as file:
+        with open(DATASET_PATH, "r", encoding="utf-8") as file:
             data = json.load(file)
 
     else:
         data = None
 
     if data is not None:
-
         if not isinstance(data, list) or len(data) == 0:
             st.error("Dataset must be a non-empty JSON list.")
             st.stop()
@@ -100,9 +105,7 @@ try:
         ]
 
         if missing:
-            st.error(
-                f"Missing required JSON keys: {missing}"
-            )
+            st.error(f"Missing required JSON keys: {missing}")
             st.stop()
 
         df = df[REQUIRED_KEYS].copy()
@@ -117,8 +120,7 @@ try:
 
         for column in ["faculty_rating", "content_rating"]:
             df[column] = pd.to_numeric(
-                df[column],
-                errors="coerce"
+                df[column], errors="coerce"
             )
 
             if (
@@ -148,6 +150,7 @@ except Exception as error:
 if df is None:
     st.info("Upload a JSON file or select the default dataset.")
     st.stop()
+
 
 # --------------------------------
 # 4. DATASET PREVIEW
