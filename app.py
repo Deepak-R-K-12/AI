@@ -157,7 +157,7 @@ st.header("1. Student Feedback Dataset")
 
 st.dataframe(
     df,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -233,7 +233,7 @@ st.bar_chart(
 
 st.dataframe(
     course_summary.round(2),
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -488,7 +488,7 @@ if st.button(
 
             st.dataframe(
                 filtered_df,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True
             )
 
@@ -672,7 +672,7 @@ if "analysis" in st.session_state:
 
         st.dataframe(
             theme_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
